@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOLT — Drive the Future Today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#050608;--black2:#0a0b0e;--black3:#111318;--blue:#1e8cfa;--blue-glow:rgba(30,140,250,0.4);--blue-dim:rgba(30,140,250,0.15);--white:#f0f2f5;--white-dim:rgba(240,242,245,0.6);--font-display:'Bebas Neue',sans-serif;--font-body:'DM Sans',sans-serif;--ease:cubic-bezier(0.16,1,0.3,1)}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{text-decoration:none;color:inherit}
+/* ─────────────── NAV ─────────────── */
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1.25rem 2.5rem;display:flex;justify-content:space-between;align-items:center;transition:background .4s,backdrop-filter .4s,padding .4s;background:transparent}
+nav.scrolled{background:rgba(5,6,8,.85);backdrop-filter:blur(20px) saturate(1.2);padding:.75rem 2.5rem}
+nav .logo{font-family:var(--font-display);font-size:2rem;letter-spacing:4px;color:var(--white);display:flex;align-items:center;gap:10px}
+nav .logo span{color:var(--blue)}
+nav .logo svg{width:32px;height:32px}
+nav .nav-links{display:flex;gap:2rem;list-style:none;font-size:.85rem;font-weight:500;text-transform:uppercase;letter-spacing:1.5px}
+nav .nav-links a{position:relative;color:var(--white-dim);transition:color .3s}
+nav .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--blue);transition:width .3s var(--ease)}
+nav .nav-links a:hover{color:var(--white)}
+nav .nav-links a:hover::after{width:100%}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.nav-toggle span{display:block;width:28px;height:2px;background:var(--white);transition:.3s var(--ease);border-radius:2px}
+.nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+/* ─────────────── REVEAL ─────────────── */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+.reveal-delay-5{transition-delay:.5s}
+/* ─────────────── HERO ─────────────── */
+.hero{position:relative;height:100vh;min-height:700px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:-40px;background:url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;will-change:transform;filter:brightness(.55) saturate(1.1)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,6,8,.7) 0%,rgba(5,6,8,.3) 40%,rgba(5,6,8,.5) 70%,rgba(5,6,8,.85) 100%)}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(30,140,250,.08) 0%,transparent 60%)}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:0 2rem}
+.hero-content .badge{display:inline-block;font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--blue);border:1px solid var(--blue-dim);padding:.5rem 1.25rem;border-radius:100px;margin-bottom:1.5rem;font-weight:500}
+.hero-content h1{font-family:var(--font-display);font-size:clamp(4rem,12vw,9rem);line-height:.88;letter-spacing:6px;text-transform:uppercase;color:var(--white);animation:heroFadeIn 1.2s var(--ease) forwards;opacity:0}
+.hero-content h1 .highlight{color:var(--blue);display:block}
+.hero-content p{font-size:1.15rem;color:var(--white-dim);margin-top:1.5rem;max-width:560px;margin-inline:auto;animation:heroFadeIn 1.2s var(--ease) .3s forwards;opacity:0}
+.hero-content .btn-group{margin-top:2.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:heroFadeIn 1.2s var(--ease) .5s forwards;opacity:0}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;padding:1rem 2.5rem;background:var(--blue);color:var(--white);font-weight:600;font-size:.9rem;text-transform:uppercase;letter-spacing:2px;border-radius:100px;border:none;cursor:pointer;transition:box-shadow .4s,transform .3s,background .3s;position:relative;font-family:var(--font-body)}
+.btn-primary:hover{box-shadow:0 0 40px var(--blue-glow),0 0 70px var(--blue-glow);transform:translateY(-2px);background:#2a95ff}
+.btn-secondary{display:inline-flex;align-items:center;gap:10px;padding:1rem 2.5rem;background:transparent;color:var(--white);font-weight:600;font-size:.9rem;text-transform:uppercase;letter-spacing:2px;border-radius:100px;border:1px solid rgba(240,242,245,.25);cursor:pointer;transition:border-color .3s,background .3s;font-family:var(--font-body)}
+.btn-secondary:hover{border-color:var(--white);background:rgba(255,255,255,.05)}
+.scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--white-dim);font-size:.65rem;letter-spacing:2px;text-transform:uppercase;animation:bounce 2s infinite}
+.scroll-indicator .line{width:1px;height:40px;background:linear-gradient(to bottom,var(--white-dim),transparent)}
+@keyframes heroFadeIn{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+/* ─────────────── SPECS STRIP ─────────────── */
+.specs-strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--black2);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);padding:3rem 2rem;gap:2rem}
+.spec-item{text-align:center}
+.spec-item .number{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);letter-spacing:2px;color:var(--blue);line-height:1}
+.spec-item .number .unit{font-size:.5em;color:var(--white-dim);font-family:var(--font-body);font-weight:300;margin-left:2px}
+.spec-item .label{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--white-dim);margin-top:.5rem;font-weight:500}
+.spec-divider{width:1px;height:60px;background:rgba(255,255,255,.06);align-self:center}
+/* ─────────────── FEATURES ─────────────── */
+.features{padding:8rem 2rem;max-width:1280px;margin:0 auto}
+.features-header{text-align:center;margin-bottom:4rem}
+.features-header .section-tag{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--blue);font-weight:500}
+.features-header h2{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);letter-spacing:3px;margin-top:.5rem;text-transform:uppercase}
+.features-header p{color:var(--white-dim);max-width:500px;margin:1rem auto 0}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.feature-card{background:var(--black2);border:1px solid rgba(255,255,255,.04);border-radius:16px;padding:3rem 2rem;position:relative;overflow:hidden;transition:border-color .4s,transform .4s var(--ease);cursor:default}
+.feature-card:hover{border-color:var(--blue-dim);transform:translateY(-6px)}
+.feature-card .icon{width:52px;height:52px;border-radius:12px;background:var(--blue-dim);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;font-size:1.5rem}
+.feature-card h3{font-family:var(--font-display);font-size:1.6rem;letter-spacing:2px;margin-bottom:.75rem;text-transform:uppercase}
+.feature-card p{color:var(--white-dim);font-size:.9rem;line-height:1.7}
+.feature-card .tag{display:inline-block;margin-top:1.5rem;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-weight:500}
+.feature-card .glow{position:absolute;top:-50%;right:-50%;width:100%;height:100%;background:radial-gradient(circle,var(--blue-dim) 0%,transparent 70%);opacity:0;transition:opacity .6s;pointer-events:none}
+.feature-card:hover .glow{opacity:1}
+/* ─────────────── PHOTO STRIP ─────────────── */
+.photo-strip{display:grid;grid-template-columns:repeat(5,1fr);height:55vh;min-height:420px;overflow:hidden}
+.photo-panel{position:relative;overflow:hidden;cursor:default}
+.photo-panel img{width:100%;height:100%;object-fit:cover;filter:brightness(.6) saturate(1.05);transition:transform .8s var(--ease),filter .6s}
+.photo-panel:hover img{transform:scale(1.05);filter:brightness(.75) saturate(1.1)}
+.photo-panel .caption{position:absolute;bottom:0;left:0;right:0;padding:2rem;background:linear-gradient(transparent,rgba(5,6,8,.9));font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--white-dim)}
+/* ─────────────── FLEET ─────────────── */
+.fleet{padding:8rem 2rem;max-width:1280px;margin:0 auto}
+.fleet-header{text-align:center;margin-bottom:4rem}
+.fleet-header .section-tag{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--blue);font-weight:500}
+.fleet-header h2{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);letter-spacing:3px;margin-top:.5rem;text-transform:uppercase}
+.fleet-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.fleet-card{position:relative;border-radius:16px;overflow:hidden;min-height:500px;background:var(--black2);border:1px solid rgba(255,255,255,.04);transition:border-color .4s}
+.fleet-card:hover{border-color:var(--blue-dim)}
+.fleet-card.full{grid-column:1/-1;min-height:580px}
+.fleet-card .card-img{position:absolute;inset:0;overflow:hidden}
+.fleet-card .card-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(1.05);transition:transform .8s var(--ease),filter .6s}
+.fleet-card:hover .card-img img{transform:scale(1.06);filter:brightness(.6) saturate(1.1)}
+.fleet-card .card-gradient{position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,6,8,.85) 0%,rgba(5,6,8,.3) 50%,rgba(5,6,8,.6) 100%)}
+.fleet-card .card-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:2.5rem}
+.fleet-card .card-badge{display:inline-block;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--blue);border:1px solid var(--blue-dim);padding:.35rem 1rem;border-radius:100px;width:fit-content;margin-bottom:1rem;font-weight:500}
+.fleet-card h3{font-family:var(--font-display);font-size:clamp(2rem,3vw,3.2rem);letter-spacing:3px;text-transform:uppercase;line-height:1}
+.fleet-card .subtitle{color:var(--white-dim);font-size:.85rem;margin-top:.35rem}
+.fleet-card .card-specs{display:flex;gap:2rem;margin-top:1rem}
+.fleet-card .card-specs .spec small{display:block;font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--white-dim);opacity:.5}
+.fleet-card .card-specs .spec strong{font-family:var(--font-display);font-size:1.2rem;letter-spacing:1px;color:var(--white);font-weight:400}
+.fleet-card .card-cta{display:flex;gap:.75rem;margin-top:1.5rem;opacity:0;transform:translateY(10px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.fleet-card:hover .card-cta{opacity:1;transform:translateY(0)}
+.fleet-card .card-cta .btn-sm{padding:.6rem 1.5rem;font-size:.75rem;letter-spacing:1.5px;border-radius:100px;border:none;cursor:pointer;font-weight:600;text-transform:uppercase;transition:all .3s;font-family:var(--font-body)}
+.fleet-card .card-cta .btn-sm.primary{background:var(--blue);color:var(--white)}
+.fleet-card .card-cta .btn-sm.primary:hover{box-shadow:0 0 30px var(--blue-glow)}
+.fleet-card .card-cta .btn-sm.outline{background:transparent;border:1px solid rgba(255,255,255,.25);color:var(--white)}
+.fleet-card .card-cta .btn-sm.outline:hover{border-color:var(--white)}
+.fleet-card .card-cta .btn-sm.compare{background:transparent;border:1px solid var(--blue);color:var(--blue)}
+.fleet-card .card-cta .btn-sm.compare:hover{background:var(--blue-dim);color:var(--white)}
+/* ─────────────── MODEL SHOWCASE ─────────────── */
+.showcase{padding:6rem 2rem;max-width:1280px;margin:0 auto}
+.showcase-inner{position:relative;border-radius:20px;overflow:hidden;background:var(--black2);border:1px solid rgba(255,255,255,.04)}
+.showcase-img{position:relative;width:100%;height:500px;overflow:hidden}
+.showcase-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.6) saturate(1.05)}
+.showcase-img .diagonal-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,6,8,.85) 0%,rgba(5,6,8,.2) 40%,transparent 60%)}
+.showcase-badge{position:absolute;top:2rem;right:2rem;background:rgba(5,6,8,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:1rem 1.5rem;text-align:center;z-index:2}
+.showcase-badge .name{font-family:var(--font-display);font-size:1.4rem;letter-spacing:3px;color:var(--white);text-transform:uppercase}
+.showcase-badge .year{font-size:.65rem;letter-spacing:2px;color:var(--blue);margin-top:2px}
+.showcase-badge .tagline{font-size:.7rem;letter-spacing:1.5px;color:var(--white-dim);margin-top:6px;text-transform:uppercase}
+.showcase-details{padding:2.5rem;display:grid;grid-template-columns:2fr 1fr;gap:2rem;align-items:center}
+.showcase-details .info h3{font-family:var(--font-display);font-size:2rem;letter-spacing:2px;text-transform:uppercase}
+.showcase-details .info p{color:var(--white-dim);font-size:.9rem;margin-top:.5rem;max-width:500px}
+.showcase-details .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.showcase-details .stats .stat{text-align:center;padding:1rem;background:var(--black);border-radius:10px}
+.showcase-details .stats .stat .val{font-family:var(--font-display);font-size:1.5rem;color:var(--blue);letter-spacing:1px}
+.showcase-details .stats .stat .lbl{font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--white-dim);margin-top:4px}
+/* ─────────────── TESTIMONIAL ─────────────── */
+.testimonial{padding:6rem 2rem;text-align:center;max-width:800px;margin:0 auto}
+.testimonial blockquote{font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:300;line-height:1.6;color:var(--white);position:relative}
+.testimonial blockquote::before{content:'\201C';font-size:4rem;color:var(--blue);opacity:.3;font-family:serif;position:absolute;top:-2rem;left:-1rem;line-height:1}
+.testimonial .attribution{margin-top:1.5rem}
+.testimonial .attribution strong{display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:2px}
+.testimonial .attribution span{font-size:.75rem;color:var(--white-dim)}
+/* ─────────────── HOW IT WORKS ─────────────── */
+.how-it-works{padding:6rem 2rem;max-width:1280px;margin:0 auto}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;position:relative;margin-top:3rem}
+.steps-grid::before{content:'';position:absolute;top:40px;left:12.5%;width:75%;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent);z-index:0}
+.step{text-align:center;position:relative;z-index:1}
+.step .step-num{width:80px;height:80px;border-radius:50%;background:var(--black2);border:2px solid var(--blue-dim);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-family:var(--font-display);font-size:2rem;color:var(--blue);transition:border-color .4s,box-shadow .4s}
+.step:hover .step-num{border-color:var(--blue);box-shadow:0 0 30px var(--blue-glow)}
+.step h4{font-family:var(--font-display);font-size:1.2rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:.5rem}
+.step p{color:var(--white-dim);font-size:.85rem;line-height:1.6;max-width:220px;margin:0 auto}
+/* ─────────────── AWARDS ─────────────── */
+.awards{background:var(--black2);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);padding:4rem 2rem}
+.awards-inner{max-width:1280px;margin:0 auto;text-align:center}
+.awards-inner .section-tag{font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--blue);font-weight:500}
+.awards-inner h3{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.5rem);letter-spacing:3px;text-transform:uppercase;margin:.5rem 0 2.5rem}
+.awards-logos{display:flex;justify-content:center;align-items:center;gap:3rem;flex-wrap:wrap}
+.award-item{text-align:center;padding:1.5rem 2rem;background:var(--black);border:1px solid rgba(255,255,255,.04);border-radius:12px;min-width:140px;transition:border-color .4s,transform .4s var(--ease)}
+.award-item:hover{border-color:var(--blue-dim);transform:translateY(-4px)}
+.award-item .award-icon{font-size:2rem;margin-bottom:.5rem;opacity:.8}
+.award-item .award-name{font-family:var(--font-display);font-size:1rem;letter-spacing:1.5px;text-transform:uppercase}
+.award-item .award-year{font-size:.65rem;color:var(--blue);letter-spacing:1.5px;margin-top:4px;text-transform:uppercase}
+/* ─────────────── FAQ ─────────────── */
+.faq{padding:6rem 2rem;max-width:900px;margin:0 auto}
+.faq-header{text-align:center;margin-bottom:3rem}
+.faq-header .section-tag{font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--blue);font-weight:500}
+.faq-header h2{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);letter-spacing:3px;text-transform:uppercase;margin-top:.5rem}
+.faq-list{display:flex;flex-direction:column;gap:.75rem}
+.faq-item{background:var(--black2);border:1px solid rgba(255,255,255,.04);border-radius:12px;overflow:hidden;transition:border-color .3s}
+.faq-item:hover{border-color:var(--blue-dim)}
+.faq-item.open{border-color:var(--blue-dim)}
+.faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;background:none;border:none;color:var(--white);font-family:var(--font-body);font-size:.95rem;font-weight:500;text-align:left;cursor:pointer;transition:color .3s;gap:1rem}
+.faq-question:hover{color:var(--blue)}
+.faq-question .icon{font-size:1.2rem;color:var(--blue);transition:transform .3s var(--ease);flex-shrink:0}
+.faq-item.open .faq-question .icon{transform:rotate(45deg)}
+.faq-answer{padding:0 1.5rem 1.25rem;font-size:.85rem;color:var(--white-dim);line-height:1.7;display:none}
+.faq-item.open .faq-answer{display:block}
+/* ─────────────── CTA SECTION ─────────────── */
+.cta-section{position:relative;padding:8rem 2rem;overflow:hidden}
+.cta-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;filter:brightness(.3) saturate(1.05)}
+.cta-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,6,8,.8) 0%,rgba(5,6,8,.5) 100%)}
+.cta-content{position:relative;z-index:2;text-align:center;max-width:700px;margin:0 auto}
+.cta-content h2{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,5rem);letter-spacing:3px;text-transform:uppercase;line-height:1}
+.cta-content p{color:var(--white-dim);margin:1.5rem 0 2.5rem;font-size:1.05rem}
+/* ─────────────── FOOTER ─────────────── */
+footer{background:var(--black);border-top:1px solid rgba(255,255,255,.04);padding:4rem 2rem 2rem}
+.footer-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:3rem}
+footer h4{font-family:var(--font-display);font-size:1.2rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem}
+footer .socials a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.1);transition:border-color .3s,background .3s,color .3s}
+footer .socials a:hover{color:var(--white)}
+footer .socials a.s-fb:hover{border-color:#1877f2;background:rgba(24,119,242,.15);color:#1877f2}
+footer .socials a.s-x:hover{border-color:#000;background:#000;color:#fff}
+footer .socials a.s-yt:hover{border-color:#ff0000;background:rgba(255,0,0,.15);color:#ff0000}
+footer .socials a.s-ig:hover{border-color:#e4405f;background:rgba(228,64,95,.15);color:#e4405f}
+@media(prefers-color-scheme:light){footer .socials a.s-x:hover{border-color:#333;background:#333;color:#fff}}
+footer .brand p{color:var(--white-dim);font-size:.85rem;max-width:320px;margin-top:.5rem}
+footer .brand .logo{font-family:var(--font-display);font-size:1.8rem;letter-spacing:4px}
+footer .brand .logo span{color:var(--blue)}
+footer ul{list-style:none}
+footer ul li{margin-bottom:.6rem}
+footer ul li a{color:var(--white-dim);font-size:.85rem;transition:color .3s}
+footer ul li a:hover{color:var(--blue)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.04);margin-top:3rem;padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;max-width:1280px;margin-left:auto;margin-right:auto;font-size:.75rem;color:rgba(255,255,255,.3)}
+.footer-bottom .socials{display:flex;gap:.75rem}
+/* ─────────────── SUSTAINABILITY ─────────────── */
+.sustainability{padding:6rem 2rem;max-width:1280px;margin:0 auto;text-align:center}
+.sus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem}
+.sus-card{background:var(--black2);border:1px solid rgba(255,255,255,.04);border-radius:16px;padding:2.5rem 1.5rem;transition:border-color .4s,transform .4s var(--ease);cursor:default}
+.sus-card:hover{border-color:var(--blue-dim);transform:translateY(-4px)}
+.sus-card .sus-icon{width:48px;height:48px;margin:0 auto .75rem;display:flex;align-items:center;justify-content:center}
+.sus-card .sus-icon img{width:100%;height:100%;object-fit:contain;opacity:.8}
+.sus-card .sus-num{font-family:var(--font-display);font-size:clamp(2rem,3vw,3rem);letter-spacing:2px;color:var(--blue);line-height:1}
+.sus-card .sus-label{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--white-dim);margin-top:.5rem;font-weight:500}
+/* ─────────────── NEWSLETTER ─────────────── */
+.newsletter{background:var(--black2);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);padding:5rem 2rem;text-align:center}
+.newsletter-inner{max-width:600px;margin:0 auto}
+.newsletter h3{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.8rem);letter-spacing:3px;text-transform:uppercase}
+.newsletter p{color:var(--white-dim);font-size:.9rem;margin:.75rem 0 2rem}
+.newsletter-form{display:flex;gap:.75rem;max-width:480px;margin:0 auto}
+.newsletter-form input{flex:1;padding:.9rem 1.25rem;border-radius:100px;border:1px solid rgba(255,255,255,.1);background:var(--black);color:var(--white);font-family:var(--font-body);font-size:.85rem;outline:none;transition:border-color .3s}
+.newsletter-form input:focus{border-color:var(--blue)}
+.newsletter-form input::placeholder{color:var(--white-dim);opacity:.4}
+.newsletter-form button{padding:.9rem 1.75rem;border-radius:100px;border:none;background:var(--blue);color:var(--white);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;cursor:pointer;transition:box-shadow .3s,background .3s;font-family:var(--font-body);white-space:nowrap}
+.newsletter-form button:hover{box-shadow:0 0 30px var(--blue-glow);background:#2a95ff}
+/* ─────────────── CONFIGURATOR ─────────────── */
+.configurator{padding:6rem 2rem;max-width:1280px;margin:0 auto}
+.config-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;align-items:start}
+.config-preview{position:relative;border-radius:16px;overflow:hidden;background:var(--black2);border:1px solid rgba(255,255,255,.04);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.config-preview img{width:100%;height:100%;object-fit:cover;filter:brightness(.7) saturate(1.05);transition:filter .5s}
+.config-preview .config-badge{position:absolute;bottom:1.5rem;left:1.5rem;font-family:var(--font-display);font-size:1.4rem;letter-spacing:3px;color:var(--white);text-shadow:0 2px 20px rgba(0,0,0,.8)}
+.config-preview .config-badge small{display:block;font-family:var(--font-body);font-size:.65rem;letter-spacing:2px;color:var(--white-dim);text-transform:uppercase}
+.config-form{display:flex;flex-direction:column;gap:1.5rem}
+.config-group{}
+.config-group label{display:block;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--white-dim);margin-bottom:.6rem;font-weight:500}
+.config-group .model-options{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}
+.config-group .model-opt{padding:.8rem .5rem;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:var(--black2);text-align:center;cursor:pointer;transition:border-color .3s,background .3s;font-family:var(--font-body);font-size:.75rem;font-weight:500;color:var(--white-dim);text-transform:uppercase;letter-spacing:1px}
+.config-group .model-opt:hover{border-color:var(--blue-dim)}
+.config-group .model-opt.active{border-color:var(--blue);background:var(--blue-dim);color:var(--white)}
+.color-swatches{display:flex;gap:.75rem;flex-wrap:wrap}
+.color-swatch{width:56px;height:40px;border-radius:8px;border:2px solid transparent;cursor:pointer;transition:border-color .3s,transform .3s,box-shadow .3s;position:relative;overflow:hidden;background:var(--black2)}
+.color-swatch img{width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(1.1)}
+.color-swatch:hover{transform:scale(1.1);z-index:2}
+.color-swatch.active{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue),0 0 20px var(--blue-glow);transform:scale(1.08);z-index:2}
+.color-swatch .swatch-label{position:absolute;bottom:2px;left:2px;right:2px;font-size:.5rem;text-transform:uppercase;letter-spacing:.5px;color:var(--white);background:rgba(0,0,0,.6);text-align:center;padding:1px 0;border-radius:3px;opacity:0;transition:opacity .3s}
+.color-swatch:hover .swatch-label,.color-swatch.active .swatch-label{opacity:1}
+.config-group select,.config-group input{padding:.8rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:var(--black2);color:var(--white);font-family:var(--font-body);font-size:.85rem;outline:none;transition:border-color .3s;width:100%}
+.config-group select:focus,.config-group input:focus{border-color:var(--blue)}
+.config-group select option{background:var(--black);color:var(--white)}
+.config-actions{display:flex;gap:.75rem;margin-top:.5rem}
+.config-actions button{padding:.85rem 2rem;border-radius:100px;border:none;font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;cursor:pointer;transition:all .3s;font-family:var(--font-body)}
+.config-actions .btn-save{background:var(--blue);color:var(--white)}
+.config-actions .btn-save:hover{box-shadow:0 0 30px var(--blue-glow)}
+.config-actions .btn-reset{background:transparent;border:1px solid rgba(255,255,255,.15);color:var(--white-dim)}
+.config-actions .btn-reset:hover{border-color:var(--white);color:var(--white)}
+.config-toast{position:fixed;bottom:2rem;right:2rem;padding:1rem 2rem;border-radius:12px;background:var(--blue);color:var(--white);font-size:.85rem;font-weight:500;opacity:0;transform:translateY(20px);transition:opacity .4s var(--ease),transform .4s var(--ease);z-index:9999;pointer-events:none}
+.config-toast.show{opacity:1;transform:translateY(0)}
+.config-toast.error{background:#e74c3c}
+/* ─────────────── BOOKING MODAL ─────────────── */
+body.modal-open{overflow:hidden}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:9998;display:none;align-items:center;justify-content:center;padding:2rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--black2);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:2.5rem;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;position:relative;animation:modalIn .3s var(--ease)}
+@keyframes modalIn{0%{opacity:0;transform:scale(.95) translateY(20px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--white-dim);font-size:1.5rem;cursor:pointer;transition:color .3s;line-height:1}
+.modal-close:hover{color:var(--white)}
+.modal h3{font-family:var(--font-display);font-size:2rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:.35rem}
+.modal .modal-sub{color:var(--white-dim);font-size:.85rem;margin-bottom:2rem}
+.modal .form-group{margin-bottom:1.25rem}
+.modal .form-group label{display:block;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--white-dim);margin-bottom:.4rem;font-weight:500}
+.modal .form-group input,.modal .form-group select,.modal .form-group textarea{width:100%;padding:.8rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:var(--black);color:var(--white);font-family:var(--font-body);font-size:.85rem;outline:none;transition:border-color .3s}
+.modal .form-group input:focus,.modal .form-group select:focus,.modal .form-group textarea:focus{border-color:var(--blue)}
+.modal .form-group textarea{resize:vertical;min-height:80px}
+.modal .form-group select option{background:var(--black);color:var(--white)}
+.modal .btn-submit{width:100%;padding:1rem;border-radius:100px;border:none;background:var(--blue);color:var(--white);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:2px;cursor:pointer;transition:box-shadow .3s,background .3s;font-family:var(--font-body)}
+.modal .btn-submit:hover{box-shadow:0 0 30px var(--blue-glow);background:#2a95ff}
+.modal .btn-submit:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+/* ─────────────── RESPONSIVE ─────────────── */
+@media(max-width:900px){
+  nav .nav-links{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(5,6,8,.97);flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;font-size:1.2rem}
+  nav .nav-links.open{display:flex}
+  .nav-toggle{display:flex;z-index:1001}
+  .specs-strip{grid-template-columns:repeat(2,1fr);gap:1.5rem}
+  .spec-divider{display:none}
+  .features-grid{grid-template-columns:1fr}
+  .photo-strip{grid-template-columns:repeat(3,1fr);height:auto;min-height:auto}
+  .photo-panel{height:280px}
+  .steps-grid{grid-template-columns:repeat(2,1fr);gap:1.5rem}
+  .steps-grid::before{display:none}
+  .fleet-grid{grid-template-columns:1fr}
+  .fleet-card.full{grid-column:1}
+  .showcase-details{grid-template-columns:1fr}
+  .showcase-img{height:320px}
+  .sus-grid{grid-template-columns:repeat(2,1fr);gap:1.5rem}
+  .config-layout{grid-template-columns:1fr}
+  .config-group .model-options{grid-template-columns:1fr 1fr}
+  .blog-grid{grid-template-columns:repeat(2,1fr)}
+  .video-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+}
+@media(max-width:500px){
+  nav{padding:.75rem 1.25rem}
+  .hero-content h1{letter-spacing:2px}
+  .specs-strip{padding:2rem 1rem;grid-template-columns:1fr 1fr;gap:1rem}
+  .features,.fleet,.showcase,.how-it-works,.faq,.sustainability,.configurator{padding:4rem 1rem}
+  .steps-grid{grid-template-columns:1fr}
+  .sus-grid{grid-template-columns:1fr}
+  .config-layout{grid-template-columns:1fr}
+  .config-group .model-options{grid-template-columns:1fr}
+  .newsletter-form{flex-direction:column}
+  .awards{padding:3rem 1rem}
+  .photo-strip{grid-template-columns:1fr}
+  .photo-panel{height:260px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:1rem;text-align:center}
+  .quiz-options{grid-template-columns:1fr}
+  .video-grid{grid-template-columns:1fr}
+  .blog-grid{grid-template-columns:1fr}
+  .chat-box{width:300px;left:-20px}
+  .modal .form-row{grid-template-columns:1fr}
+}
+/* ─────────────── NEW FEATURES ─────────────── */
+/* Progress bar */
+/* Message icon */
+.msg-icon{width:56px;height:56px;position:relative;margin:0 auto;cursor:pointer;transition:transform .2s cubic-bezier(.2,.9,.4,1.1);filter:drop-shadow(0 8px 16px rgba(0,0,0,.12))}
+.msg-icon:hover{transform:translateY(-6px);filter:drop-shadow(0 12px 24px rgba(0,0,0,.2))}
+.msg-icon:active{transform:translateY(2px);transition-duration:.05s}
+.msg-icon .bubble{width:80%;height:68%;background:linear-gradient(145deg,#fff,#f8fafd);border-radius:44px 44px 22px 44px;position:absolute;bottom:12%;left:10%;box-shadow:0 5px 12px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.8);border:1px solid rgba(180,200,220,.6)}
+.msg-icon .bubble::after{content:'';width:22px;height:22px;background:inherit;position:absolute;bottom:-16px;left:22px;border-radius:0 0 0 32px;transform:rotate(45deg) skew(4deg,4deg);border:0 solid rgba(180,200,220,.6);border-left-width:1px;border-bottom-width:1px;box-shadow:inherit;pointer-events:none}
+.msg-icon .msg-lines{position:absolute;width:58%;height:38%;top:34%;left:21%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.msg-icon .line{height:6px;border-radius:40px;background:linear-gradient(90deg,#3c6e9c,#2c577c);opacity:.8;box-shadow:0 1px 0 rgba(255,255,255,.4)}
+.msg-icon .line:nth-child(1){width:100%}
+.msg-icon .line:nth-child(2){width:72%}
+.msg-icon .line:nth-child(3){width:88%}
+/* Back to top */
+#backToTop{position:fixed;bottom:2rem;right:2rem;width:48px;height:48px;border-radius:50%;background:rgba(30,140,250,.15);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);color:var(--white);cursor:pointer;font-size:1.3rem;display:flex;align-items:center;justify-content:center;z-index:9990;opacity:0;transform:translateY(20px);transition:opacity .4s var(--ease),transform .4s var(--ease),box-shadow .3s;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+#backToTop.show{opacity:1;transform:translateY(0)}
+#backToTop:hover{box-shadow:0 4px 30px var(--blue-glow)}
+/* Announcement bar */
+.announcement{background:var(--black3);border-bottom:1px solid rgba(255,255,255,.04);padding:.6rem 2rem;text-align:center;font-size:.75rem;color:var(--white-dim);letter-spacing:1.5px;text-transform:uppercase;display:none;position:relative;z-index:999}
+.announcement strong{color:var(--blue)}
+.announcement .close-ann{position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--white-dim);cursor:pointer;font-size:1rem}
+/* Auth modal */
+.auth-tabs{display:flex;gap:0;margin-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.auth-tab{flex:1;padding:.75rem;text-align:center;background:none;border:none;color:var(--white-dim);font-family:var(--font-body);font-size:.85rem;font-weight:500;cursor:pointer;text-transform:uppercase;letter-spacing:1.5px;border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
+.auth-tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.auth-form{display:none}
+.auth-form.active{display:block}
+.auth-form .form-group{margin-bottom:1rem}
+.auth-form .form-group label{display:block;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--white-dim);margin-bottom:.4rem;font-weight:500}
+.auth-form .form-group input{width:100%;padding:.8rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:var(--black);color:var(--white);font-family:var(--font-body);font-size:.85rem;outline:none;transition:border-color .3s}
+.auth-form .form-group input:focus{border-color:var(--blue)}
+.auth-form .btn-submit{width:100%;padding:.9rem;border-radius:100px;border:none;background:var(--blue);color:var(--white);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;cursor:pointer;transition:box-shadow .3s;font-family:var(--font-body)}
+.auth-form .btn-submit:hover{box-shadow:0 0 30px var(--blue-glow)}
+.auth-form .auth-error{color:#e74c3c;font-size:.75rem;margin-top:.5rem;display:none}
+.auth-form .auth-link{font-size:.75rem;color:var(--white-dim);text-align:center;margin-top:1rem}
+.auth-form .auth-link a{color:var(--blue);cursor:pointer}
+/* Dashboard dropdown */
+.user-dropdown{position:relative;display:none}
+.user-dropdown.open{display:block}
+.user-btn{background:none;border:1px solid rgba(255,255,255,.15);color:var(--white);padding:.4rem 1rem;border-radius:100px;cursor:pointer;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;transition:border-color .3s;font-family:var(--font-body);display:flex;align-items:center;gap:6px}
+.user-btn:hover{border-color:var(--blue)}
+.user-btn .avatar{width:22px;height:22px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:var(--white)}
+.user-menu{position:absolute;top:calc(100% + 8px);right:0;background:var(--black2);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.5rem;min-width:200px;z-index:1002;display:none;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.user-menu.open{display:block}
+.user-menu a,.user-menu button{display:block;width:100%;padding:.65rem 1rem;background:none;border:none;color:var(--white-dim);font-size:.8rem;text-align:left;cursor:pointer;border-radius:8px;transition:background .3s,color .3s;font-family:var(--font-body);text-transform:none;letter-spacing:0}
+.user-menu a:hover,.user-menu button:hover{background:var(--blue-dim);color:var(--white)}
+.user-menu .divider{border-top:1px solid rgba(255,255,255,.06);margin:.35rem 0}
+/* Quiz */
+.quiz-section{padding:6rem 2rem;max-width:800px;margin:0 auto}
+.quiz-step{display:none}
+.quiz-step.active{display:block}
+.quiz-step h3{font-family:var(--font-display);font-size:2rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:.5rem}
+.quiz-step p{color:var(--white-dim);margin-bottom:1.5rem}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.quiz-opt{padding:1.25rem;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:var(--black2);text-align:center;cursor:pointer;transition:border-color .3s,background .3s,transform .3s;font-family:var(--font-body);font-size:.85rem;color:var(--white-dim)}
+.quiz-opt:hover{border-color:var(--blue-dim);transform:translateY(-2px)}
+.quiz-opt.selected{border-color:var(--blue);background:var(--blue-dim);color:var(--white)}
+.quiz-nav{display:flex;gap:.75rem;margin-top:1.5rem}
+.quiz-nav button{padding:.8rem 2rem;border-radius:100px;border:none;font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;cursor:pointer;transition:all .3s;font-family:var(--font-body)}
+.quiz-prev{background:transparent;border:1px solid rgba(255,255,255,.15);color:var(--white-dim)}
+.quiz-prev:hover{border-color:var(--white);color:var(--white)}
+.quiz-next{background:var(--blue);color:var(--white)}
+.quiz-next:hover{box-shadow:0 0 30px var(--blue-glow)}
+.quiz-result{padding:2rem;text-align:center;background:var(--black2);border:1px solid var(--blue-dim);border-radius:16px;margin-top:1rem}
+.quiz-result h4{font-family:var(--font-display);font-size:2.5rem;letter-spacing:3px;color:var(--blue);margin-bottom:.5rem}
+.quiz-result p{color:var(--white-dim);max-width:400px;margin:0 auto}
+/* Chat widget */
+.chat-widget{position:fixed;bottom:2rem;left:2rem;z-index:9990;opacity:0;transform:translateY(20px);transition:opacity .4s var(--ease),transform .4s var(--ease);pointer-events:none}
+.chat-widget.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.chat-toggle{width:56px;height:56px;border-radius:50%;background:var(--blue);color:var(--white);border:none;cursor:pointer;font-size:1.4rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 30px var(--blue-glow);transition:transform .3s,box-shadow .3s}
+.chat-toggle:hover{transform:scale(1.1);box-shadow:0 4px 40px var(--blue-glow)}
+.chat-box{position:absolute;bottom:70px;left:0;width:340px;max-height:450px;background:var(--black2);border:1px solid rgba(255,255,255,.08);border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.chat-box.open{display:flex}
+.chat-header{padding:1rem 1.25rem;background:var(--black3);border-bottom:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center}
+.chat-header strong{font-size:.85rem;text-transform:uppercase;letter-spacing:1px}
+.chat-header button{background:none;border:none;color:var(--white-dim);cursor:pointer;font-size:1.2rem}
+.chat-msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.5rem;min-height:200px;max-height:300px}
+.chat-msg{padding:.7rem 1rem;border-radius:12px;font-size:.8rem;line-height:1.5;max-width:85%;width:fit-content}
+.chat-msg.user{background:var(--blue-dim);color:var(--white);align-self:flex-end;border-bottom-right-radius:4px}
+.chat-msg.bot{background:var(--black3);color:var(--white-dim);align-self:flex-start;border-bottom-left-radius:4px}
+.chat-input-wrap{display:flex;gap:.5rem;padding:.75rem;border-top:1px solid rgba(255,255,255,.06)}
+.chat-input-wrap input{flex:1;padding:.65rem 1rem;border-radius:100px;border:1px solid rgba(255,255,255,.08);background:var(--black);color:var(--white);font-family:var(--font-body);font-size:.8rem;outline:none;transition:border-color .3s}
+.chat-input-wrap input:focus{border-color:var(--blue)}
+.chat-input-wrap button{padding:.65rem 1.25rem;border-radius:100px;border:none;background:var(--blue);color:var(--white);cursor:pointer;font-weight:600;font-size:.75rem;text-transform:uppercase;transition:box-shadow .3s;font-family:var(--font-body)}
+.chat-input-wrap button:hover{box-shadow:0 0 20px var(--blue-glow)}
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:10000;display:none;align-items:center;justify-content:center;padding:2rem;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:95vw;max-height:90vh;object-fit:contain;border-radius:8px}
+.lightbox-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:var(--white);font-size:2rem;cursor:pointer;opacity:.6;transition:opacity .3s}
+.lightbox-close:hover{opacity:1}
+/* Trade-in & Finance modals */
+.modal .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.modal .calc-result{padding:1rem;background:var(--black3);border-radius:10px;text-align:center;margin-top:1rem}
+.modal .calc-result .big{font-family:var(--font-display);font-size:2rem;color:var(--blue);letter-spacing:2px}
+.modal .calc-result small{display:block;color:var(--white-dim);font-size:.7rem;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+/* Video section */
+.video-section{padding:6rem 2rem;max-width:1280px;margin:0 auto}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
+/* Blog preview */
+.blog-section{padding:6rem 2rem;max-width:1280px;margin:0 auto}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.blog-card{background:var(--black2);border:1px solid rgba(255,255,255,.04);border-radius:16px;overflow:hidden;transition:border-color .4s,transform .4s var(--ease);cursor:pointer}
+.blog-card:hover{border-color:var(--blue-dim);transform:translateY(-4px)}
+.blog-card .blog-img{height:200px;background:var(--black3);display:flex;align-items:center;justify-content:center;color:var(--white-dim);font-size:.7rem;text-transform:uppercase;letter-spacing:2px}
+.blog-card .blog-body{padding:1.5rem}
+.blog-card .blog-tag{font-size:.55rem;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-weight:500}
+.blog-card h4{font-family:var(--font-display);font-size:1.2rem;letter-spacing:1.5px;text-transform:uppercase;margin:.5rem 0;line-height:1.3}
+.blog-card p{color:var(--white-dim);font-size:.8rem;line-height:1.6}
+.blog-card .blog-author{font-size:.65rem;color:var(--white-dim);margin-top:.75rem;opacity:.6}
+/* Loading skeleton */
+.skeleton{background:linear-gradient(90deg,var(--black2) 25%,var(--black3) 50%,var(--black2) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+/* Comparison tool */
+.comparison-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(12px);z-index:9999;display:none;align-items:center;justify-content:center;padding:2rem}
+.comparison-overlay.open{display:flex}
+.comparison-table{background:var(--black2);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:2rem;max-width:900px;width:100%;max-height:85vh;overflow-y:auto}
+.comparison-table h3{font-family:var(--font-display);font-size:1.8rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1.5rem;text-align:center;color:var(--white)}
+.comparison-table table{width:100%;border-collapse:collapse}
+.comparison-table th,.comparison-table td{padding:.8rem 1rem;text-align:center;border-bottom:1px solid rgba(255,255,255,.04);font-size:.8rem}
+.comparison-table td{color:var(--white)}
+.comparison-table th{font-family:var(--font-display);font-size:.9rem;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-weight:400}
+.comparison-table td:first-child{text-align:left;color:var(--white-dim);text-transform:uppercase;letter-spacing:1px;font-size:.7rem;font-weight:500}
+.comparison-table .highlight{color:var(--white);font-weight:500}
+/* Bottom-right toolbar (slide-up) */
+.side-toolbar{position:fixed;bottom:calc(2rem + 64px);left:2rem;z-index:9999;width:56px;height:56px;border-radius:16px;background:rgba(30,140,250,.15);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.2);transition:width .35s cubic-bezier(.22,.61,.36,1),height .35s cubic-bezier(.22,.61,.36,1),border-radius .35s,box-shadow .35s,background .35s,opacity .4s var(--ease),transform .4s var(--ease);overflow:hidden;opacity:0;transform:translateY(20px);pointer-events:none}
+.side-toolbar.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.side-toolbar:hover{box-shadow:0 4px 30px rgba(30,140,250,.12)}
+.side-toolbar.open{width:170px;height:auto;border-radius:16px;background:rgba(10,11,14,.95);border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 40px rgba(0,0,0,.5);padding:.5rem 0;pointer-events:auto}
+.side-toolbar-handle{display:block;width:56px;height:56px;line-height:56px;text-align:center;color:#fff;font-family:var(--font-body);font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:opacity .3s;background:rgba(30,140,250,.2)}
+.side-toolbar.open .side-toolbar-handle{display:none}
+.side-toolbar-buttons{display:none;flex-direction:column;padding:.4rem;gap:2px;width:100%}
+.side-toolbar.open .side-toolbar-buttons{display:flex}
+.side-toolbar-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:.55rem .7rem;border:none;background:none;color:var(--white-dim);cursor:pointer;font-size:.68rem;text-transform:uppercase;letter-spacing:1.5px;border-radius:8px;white-space:nowrap;font-family:var(--font-body);transition:background .25s,color .25s,transform .25s,box-shadow .25s;position:relative;width:100%}
+.side-toolbar-btn::before{content:'';position:absolute;inset:0;border-radius:8px;opacity:0;transition:opacity .25s;background:linear-gradient(135deg,rgba(30,140,250,.08),rgba(30,140,250,.02))}
+.side-toolbar-btn:hover{color:var(--white);transform:translateX(4px)}
+.side-toolbar-btn:hover::before{opacity:1}
+.side-toolbar-btn:active{transform:translateX(2px) scale(.97)}
+/* Loading states */
+.loading-dots::after{content:'';animation:dots 1.5s steps(4,end) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}100%{content:''}}
+</style>
+</head>
+<body>
+
+<button id="backToTop" aria-label="Back to top">&#8593;</button>
+
+<!-- ─── ANNOUNCEMENT ─── -->
+<div class="announcement" id="annBar">
+  <span>&#9889; <strong>Early Adopter Offer:</strong> Free home charger installation with every VOLT order. Limited time.</span>
+  <button class="close-ann" onclick="document.getElementById('annBar').style.display='none'">&times;</button>
+</div>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <div class="logo">
+    <svg viewBox="0 0 32 32" fill="none"><path d="M16 2L2 12v8l14 10 14-10v-8L16 2z" fill="var(--blue)" opacity=".2"/><path d="M16 6L6 13v6l10 7 10-7v-6l-4-3" stroke="var(--blue)" stroke-width="2" fill="none"/><circle cx="16" cy="16" r="3" fill="var(--blue)"/></svg>
+    VOLT<span>.</span>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#models">Models</a></li>
+    <li><a href="#features">Technology</a></li>
+    <li><a href="#showcase">Apex</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#cta">Contact</a></li>
+  </ul>
+  <div class="user-dropdown" id="userDropdown">
+    <button class="user-btn" id="userBtn"><span class="avatar" id="userAvatar">G</span><span id="userName">Guest</span></button>
+    <div class="user-menu" id="userMenu">
+      <a href="#" id="menuDashboard" style="display:none">My Configurations</a>
+      <a href="#" id="menuBookings" style="display:none">My Bookings</a>
+      <a href="#" id="menuWishlist" style="display:none">My Wishlist</a>
+      <div class="divider"></div>
+      <button id="menuLogin">Sign In / Register</button>
+      <button id="menuLogout" style="display:none">Sign Out</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="badge" style="opacity:0;animation:heroFadeIn 1s var(--ease) .1s forwards">2025 Flagship</div>
+    <h1>Drive the<br><span class="highlight">Future Today</span></h1>
+    <p>The all-electric VOLT APEX — zero emissions, infinite adrenaline. Experience the most advanced EV ever engineered.</p>
+    <div class="btn-group">
+      <a href="#cta" class="btn-primary">Book a Test Drive</a>
+      <a href="#models" class="btn-secondary">Explore Models</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- ─── SPECS STRIP ─── -->
+<section class="specs-strip reveal" id="specs">
+  <div class="spec-item">
+    <div class="number">2.4<span class="unit">s</span></div>
+    <div class="label">0–60 mph</div>
+  </div>
+  <div class="spec-divider"></div>
+  <div class="spec-item">
+    <div class="number">520<span class="unit">mi</span></div>
+    <div class="label">Range (est.)</div>
+  </div>
+  <div class="spec-divider"></div>
+  <div class="spec-item">
+    <div class="number">1,050<span class="unit">hp</span></div>
+    <div class="label">Peak Power</div>
+  </div>
+  <div class="spec-divider"></div>
+  <div class="spec-item">
+    <div class="number">12<span class="unit">min</span></div>
+    <div class="label">Charge (10–80%)</div>
+  </div>
+</section>
+
+<!-- ─── FEATURES ─── -->
+<section class="features" id="features">
+  <div class="features-header reveal">
+    <div class="section-tag">Next-Gen Technology</div>
+    <h2>Engineered Beyond</h2>
+    <p>Three breakthrough innovations that redefine what an electric vehicle can do.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="glow"></div>
+      <div class="icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>Neural Drive AI</h3>
+      <p>An adaptive neural network that learns your driving style, optimizing battery usage and torque delivery in real time for a perfectly tailored ride.</p>
+      <span class="tag">Autonomous Ready</span>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="glow"></div>
+      <div class="icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 12l3 3 7-7"/></svg>
+      </div>
+      <h3>Solid-State Battery</h3>
+      <p>Our patented 150 kW·h solid-state pack delivers 520 miles of range and charges from 10–80% in just 12 minutes — no degradation over 500,000 miles.</p>
+      <span class="tag">10-Year Warranty</span>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="glow"></div>
+      <div class="icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <h3>VOLT Cockpit</h3>
+      <p>A panoramic 48-inch curved MicroLED display with haptic feedback, augmented-reality HUD, and voice-controlled ambient environment.</p>
+      <span class="tag">3D Spatial UI</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PHOTO STRIP ─── -->
+<section class="photo-strip reveal">
+  <div class="photo-panel">
+    <img src="Night Charge.jpg" alt="Charging at night" loading="lazy">
+    <div class="caption">Night Charge</div>
+  </div>
+  <div class="photo-panel">
+    <img src="VOLT Cockpit.png" alt="Cockpit interior" loading="lazy">
+    <div class="caption">VOLT Cockpit</div>
+  </div>
+  <div class="photo-panel">
+    <img src="Endless Range.jpg" alt="Open road" loading="lazy">
+    <div class="caption">Endless Range</div>
+  </div>
+  <div class="photo-panel">
+    <img src="Mountain Pass.jfif" alt="Winding mountain road" loading="lazy">
+    <div class="caption">Mountain Pass</div>
+  </div>
+  <div class="photo-panel">
+    <img src="Night Drive.jpg" alt="Highway at dusk" loading="lazy">
+    <div class="caption">Highway Dusk</div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ─── -->
+<section class="how-it-works">
+  <div class="features-header reveal">
+    <div class="section-tag">Your Journey Begins Here</div>
+    <h2>How It Works</h2>
+    <p>From config to delivery — own your VOLT in four simple steps.</p>
+  </div>
+  <div class="steps-grid reveal">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Configure</h4>
+      <p>Choose your model, colors, wheels, and interior from endless possibilities.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>Reserve</h4>
+      <p>Place a fully refundable deposit to secure your build slot in the production queue.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>Finance</h4>
+      <p>Explore flexible payment plans, leasing options, or purchase outright — all in minutes.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>Deliver</h4>
+      <p>Schedule at-home or showroom delivery. Your VOLT arrives detailed and fully charged.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FLEET ─── -->
+<section class="fleet" id="models">
+  <div class="fleet-header reveal">
+    <div class="section-tag">The VOLT Lineup</div>
+    <h2>Choose Your Drive</h2>
+  </div>
+  <div class="fleet-grid">
+    <!-- APEX — full width -->
+    <div class="fleet-card full reveal">
+      <div class="card-img">
+        <img src="VOLT APEX.png" alt="VOLT APEX" loading="lazy">
+      </div>
+      <div class="card-gradient"></div>
+      <div class="card-content">
+        <div class="card-badge">Flagship Sedan</div>
+        <h3>VOLT APEX</h3>
+        <div class="subtitle">The world's most advanced electric sedan</div>
+        <div class="card-specs">
+          <div class="spec"><small>0–60</small><strong>2.4s</strong></div>
+          <div class="spec"><small>Range</small><strong>520 mi</strong></div>
+          <div class="spec"><small>Power</small><strong>1,050 hp</strong></div>
+          <div class="spec"><small>From</small><strong>$89,900</strong></div>
+        </div>
+        <div class="card-cta">
+          <button class="btn-sm primary">Configure</button>
+          <button class="btn-sm outline">Test Drive</button>
+          <button class="btn-sm compare">Compare</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORM — half left -->
+    <div class="fleet-card reveal reveal-delay-1">
+      <div class="card-img">
+        <img src="STORM black.jpg" alt="VOLT STORM" loading="lazy">
+      </div>
+      <div class="card-gradient"></div>
+      <div class="card-content">
+        <div class="card-badge">Electric SUV</div>
+        <h3>VOLT STORM</h3>
+        <div class="subtitle">Adventure, redefined</div>
+        <div class="card-specs">
+          <div class="spec"><small>0–60</small><strong>3.1s</strong></div>
+          <div class="spec"><small>Range</small><strong>480 mi</strong></div>
+          <div class="spec"><small>Tow</small><strong>8,000 lb</strong></div>
+          <div class="spec"><small>From</small><strong>$74,500</strong></div>
+        </div>
+        <div class="card-cta">
+          <button class="btn-sm primary">Configure</button>
+          <button class="btn-sm outline">Test Drive</button>
+          <button class="btn-sm compare">Compare</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HALO — half right -->
+    <div class="fleet-card reveal reveal-delay-2">
+      <div class="card-img">
+        <img src="HALO black.jpg" alt="VOLT HALO" loading="lazy">
+      </div>
+      <div class="card-gradient"></div>
+      <div class="card-content">
+        <div class="card-badge">Grand Tourer</div>
+        <h3>VOLT HALO</h3>
+        <div class="subtitle">Luxury meets velocity</div>
+        <div class="card-specs">
+          <div class="spec"><small>0–60</small><strong>2.1s</strong></div>
+          <div class="spec"><small>Range</small><strong>460 mi</strong></div>
+          <div class="spec"><small>Top Speed</small><strong>220 mph</strong></div>
+          <div class="spec"><small>From</small><strong>$129,900</strong></div>
+        </div>
+        <div class="card-cta">
+          <button class="btn-sm primary">Configure</button>
+          <button class="btn-sm outline">Test Drive</button>
+          <button class="btn-sm compare">Compare</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MODEL SHOWCASE ─── -->
+<section class="showcase" id="showcase">
+  <div class="showcase-inner reveal">
+    <div class="showcase-img">
+      <img src="VOLT APEX.png" alt="VOLT APEX 2025 side profile" loading="lazy">
+      <div class="diagonal-overlay"></div>
+      <div class="showcase-badge">
+        <div class="name">VOLT APEX</div>
+        <div class="year">2025 Edition</div>
+        <div class="tagline">The Pinnacle of EV Engineering</div>
+      </div>
+    </div>
+    <div class="showcase-details">
+      <div class="info">
+        <h3>Redefining the Silhouette</h3>
+        <p>Every line of the VOLT APEX is shaped by the wind. With a drag coefficient of just 0.19 Cd, it's the most aerodynamic production car ever built — cutting through air with surgical precision while demanding less energy at every speed.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="val">0.19</div><div class="lbl">Cd Drag</div></div>
+        <div class="stat"><div class="val">1,200</div><div class="lbl">kg Curb</div></div>
+        <div class="stat"><div class="val">260</div><div class="lbl">mph Top</div></div>
+        <div class="stat"><div class="val">500k</div><div class="lbl">mi Battery</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIAL ─── -->
+<section class="testimonial reveal">
+  <blockquote>
+    The VOLT APEX isn't just the best electric car I've ever driven — it's the best car, period. The torque delivery is like nothing else on earth.
+  </blockquote>
+  <div class="attribution">
+    <strong>— James Mayfield</strong>
+    <span>Automotive Editor, Drive Magazine</span>
+  </div>
+</section>
+
+<!-- ─── AWARDS ─── -->
+<section class="awards reveal">
+  <div class="awards-inner">
+    <div class="section-tag">Industry Recognition</div>
+    <h3>World-Class Accolades</h3>
+    <div class="awards-logos">
+      <div class="award-item">
+        <div class="award-icon">&#9733;</div>
+        <div class="award-name">Best EV 2025</div>
+        <div class="award-year">Auto Excellence</div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">&#9889;</div>
+        <div class="award-name">Innovation Award</div>
+        <div class="award-year">Tech Mobility</div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">&#9878;</div>
+        <div class="award-name">Design of the Year</div>
+        <div class="award-year">Design Council</div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon" style="font-size:3rem;line-height:1"><svg width="48" height="48" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v5c0 5.25 3.83 10.15 9 11 5.17-.85 9-5.75 9-11V7l-9-5z" fill="#2ecc71" opacity=".25"/><path d="M12 2L3 7v5c0 5.25 3.83 10.15 9 11 5.17-.85 9-5.75 9-11V7l-9-5z" stroke="#2ecc71" stroke-width="1.5" fill="none"/><path d="M9 12l2 2 4-4" stroke="#2ecc71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="award-name">Top Safety Pick+</div>
+        <div class="award-year" style="color:#2ecc71">Safety Institute</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SUSTAINABILITY ─── -->
+<section class="sustainability">
+  <div class="features-header reveal">
+    <div class="section-tag">Driving Change</div>
+    <h2>Our Impact</h2>
+    <p>Every VOLT on the road brings us closer to a cleaner planet.</p>
+  </div>
+  <div class="sus-grid reveal">
+    <div class="sus-card">
+      <div class="sus-icon"><img src="green brach icon.jfif" alt="Leaf icon"></div>
+      <div class="sus-num" data-count="12400">12,400+</div>
+      <div class="sus-label">Tons CO&#8322; Saved</div>
+    </div>
+    <div class="sus-card">
+      <div class="sus-icon"><img src="green tress icon.jfif" alt="Trees icon"></div>
+      <div class="sus-num" data-count="86000">86,000+</div>
+      <div class="sus-label">Trees Planted</div>
+    </div>
+    <div class="sus-card">
+      <div class="sus-icon"><img src="water droplet icon.png" alt="Water droplet icon"></div>
+      <div class="sus-num" data-count="5800000">5.8M+</div>
+      <div class="sus-label">Gallons Gas Saved</div>
+    </div>
+    <div class="sus-card">
+      <div class="sus-icon"><img src="spark lightining blot icon.jfif" alt="Lightning icon"></div>
+      <div class="sus-num" data-count="100">100%</div>
+      <div class="sus-label">Renewable Energy</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA SECTION ─── -->
+<section class="cta-section" id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-content reveal">
+    <h2>Reserve Your VOLT</h2>
+    <p>Be among the first to own the future. Schedule your personalized test drive and experience the VOLT difference firsthand.</p>
+    <a href="#" class="btn-primary">Book a Test Drive</a>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section class="faq">
+  <div class="faq-header reveal">
+    <div class="section-tag">Got Questions?</div>
+    <h2>Frequently Asked</h2>
+  </div>
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <button class="faq-question">
+        What is the real-world range of the VOLT APEX?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">The VOLT APEX achieves an EPA-estimated 520 miles on a full charge in optimal conditions. Real-world range varies with driving style, weather, and terrain, but most drivers report 480–510 miles in mixed driving conditions.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        How long does it take to charge?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">Using a 350 kW DC fast charger, the VOLT APEX charges from 10% to 80% in just 12 minutes. A full charge via a Level 2 home charger (240V) takes approximately 8 hours overnight.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        What warranty does VOLT offer?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">Every VOLT comes with a 10-year / 150,000-mile battery and drivetrain warranty, a 4-year / 50,000-mile bumper-to-bumper warranty, and 8 years of roadside assistance included at no extra cost.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Can I customize my VOLT before delivery?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">Yes. Every VOLT is built to order. Choose from 12 exterior colors, 6 wheel designs, 4 interior trims, and multiple performance packages. Your personal configurator guides you through every option.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONFIGURATOR ─── -->
+<section class="configurator">
+  <div class="features-header reveal">
+    <div class="section-tag">Build Your VOLT</div>
+    <h2>Configure Yours</h2>
+    <p>Choose your model, color, and trim to create the perfect VOLT.</p>
+  </div>
+  <div class="config-layout reveal">
+    <div class="config-preview" id="configPreview">
+      <img src="VOLT APEX.png" alt="VOLT APEX" id="configImg">
+      <div class="config-badge">
+        <span id="configBadgeModel">VOLT APEX</span>
+        <small id="configBadgeColor">Obsidian Black</small>
+      </div>
+    </div>
+    <div class="config-form" id="configForm">
+      <div class="config-group">
+        <label>Model</label>
+        <div class="model-options">
+          <div class="model-opt active" data-model="VOLT APEX" data-img="VOLT APEX.png">APEX</div>
+          <div class="model-opt" data-model="VOLT STORM" data-img="STORM black.jpg">STORM</div>
+          <div class="model-opt" data-model="VOLT HALO" data-img="HALO black.jpg">HALO</div>
+        </div>
+      </div>
+      <div class="config-group">
+        <label>Exterior Color</label>
+        <div class="color-swatches" id="colorSwatches"></div>
+      </div>
+      <div class="config-group" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div>
+          <label>Trim</label>
+          <select id="configTrim">
+            <option value="Standard">Standard</option>
+            <option value="Performance">Performance</option>
+            <option value="Signature">Signature</option>
+          </select>
+        </div>
+        <div>
+          <label>Interior</label>
+          <select id="configInterior">
+            <option value="Obsidian Black">Obsidian Black</option>
+            <option value="Ivory White">Ivory White</option>
+            <option value="Carbon Sport">Carbon Sport</option>
+          </select>
+        </div>
+      </div>
+      <div class="config-group" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div>
+          <label>Your Name</label>
+          <input type="text" id="configName" placeholder="Enter your name">
+        </div>
+        <div>
+          <label>Email (optional)</label>
+          <input type="email" id="configEmail" placeholder="your@email.com">
+        </div>
+      </div>
+      <div class="config-actions">
+        <button class="btn-save" id="configSaveBtn">Save Configuration</button>
+        <button class="btn-reset" id="configResetBtn">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="config-toast" id="configToast"></div>
+
+<!-- ─── BOOKING MODAL ─── -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <h3>Book a Test Drive</h3>
+    <p class="modal-sub">Experience the thrill of VOLT firsthand. We'll contact you within 24 hours.</p>
+    <form id="bookingForm">
+      <div class="form-group">
+        <label>Your Name *</label>
+        <input type="text" id="bkName" required placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" id="bkEmail" required placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="tel" id="bkPhone" placeholder="+1 (555) 123-4567">
+      </div>
+      <div class="form-group">
+        <label>Preferred Model *</label>
+        <select id="bkModel" required>
+          <option value="">Select a model</option>
+          <option value="VOLT APEX">VOLT APEX — Flagship Sedan</option>
+          <option value="VOLT STORM">VOLT STORM — Electric SUV</option>
+          <option value="VOLT HALO">VOLT HALO — Grand Tourer</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Preferred Date</label>
+        <input type="date" id="bkDate">
+      </div>
+      <div class="form-group">
+        <label>Message (optional)</label>
+        <textarea id="bkMessage" placeholder="Any special requests..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit" id="bkSubmit">Book Now</button>
+    </form>
+  </div>
+</div>
+
+<!-- ─── AUTH MODAL ─── -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal" style="max-width:440px">
+    <button class="modal-close" id="authModalClose">&times;</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Login</button>
+      <button class="auth-tab" data-tab="register">Register</button>
+    </div>
+    <form class="auth-form active" id="loginForm">
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" required placeholder="your@email.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPassword" required placeholder="Min 6 characters"></div>
+      <div class="auth-error" id="loginError"></div>
+      <button type="submit" class="btn-submit">Login</button>
+      <div class="auth-link"><a id="forgotLink">Forgot password?</a></div>
+    </form>
+    <form class="auth-form" id="registerForm">
+      <div class="form-group"><label>Name</label><input type="text" id="regName" required placeholder="Your name"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="regEmail" required placeholder="your@email.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="regPassword" required placeholder="Min 6 characters"></div>
+      <div class="auth-error" id="regError"></div>
+      <button type="submit" class="btn-submit">Create Account</button>
+    </form>
+  </div>
+</div>
+
+<!-- ─── TRADE-IN MODAL ─── -->
+<div class="modal-overlay" id="tradeModal">
+  <div class="modal" style="max-width:480px">
+    <button class="modal-close" id="tradeModalClose">&times;</button>
+    <h3>Trade-In Estimator</h3>
+    <p class="modal-sub">Get an instant estimate for your current vehicle.</p>
+    <form id="tradeForm">
+      <div class="form-row">
+        <div class="form-group"><label>Make</label><input type="text" id="tradeMake" placeholder="Tesla" required></div>
+        <div class="form-group"><label>Model</label><input type="text" id="tradeModel" placeholder="Model 3" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Year</label><input type="number" id="tradeYear" placeholder="2022" required></div>
+        <div class="form-group"><label>Mileage</label><input type="number" id="tradeMileage" placeholder="25000" required></div>
+      </div>
+      <div class="form-group"><label>Condition</label>
+        <select id="tradeCondition"><option value="excellent">Excellent</option><option value="good">Good</option><option value="fair">Fair</option></select>
+      </div>
+      <button type="submit" class="btn-submit" id="tradeSubmit">Get Estimate</button>
+    </form>
+    <div class="calc-result" id="tradeResult" style="display:none">
+      <div class="big" id="tradeEstimate">$0</div>
+      <small>Estimated Trade-In Value</small>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FINANCE MODAL ─── -->
+<div class="modal-overlay" id="financeModal">
+  <div class="modal" style="max-width:500px">
+    <button class="modal-close" id="financeModalClose">&times;</button>
+    <h3>Financing Calculator</h3>
+    <p class="modal-sub">Estimate your monthly payments.</p>
+    <form id="financeForm">
+      <div class="form-group"><label>Vehicle Price ($)</label><input type="number" id="finPrice" value="89900" required></div>
+      <div class="form-row">
+        <div class="form-group"><label>Down Payment ($)</label><input type="number" id="finDown" value="15000"></div>
+        <div class="form-group"><label>Interest Rate (%)</label><input type="number" id="finRate" value="4.5" step="0.1"></div>
+      </div>
+      <div class="form-group"><label>Loan Term (months)</label>
+        <select id="finTerm"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option></select>
+      </div>
+      <button type="submit" class="btn-submit" id="finSubmit">Calculate</button>
+    </form>
+    <div class="calc-result" id="finResult" style="display:none">
+      <div class="big" id="finPayment">$0</div>
+      <small>Estimated Monthly Payment</small>
+    </div>
+  </div>
+</div>
+
+<!-- ─── NEWSLETTER ─── -->
+<section class="newsletter reveal">
+  <div class="newsletter-inner">
+    <h3>Stay Ahead of the Curve</h3>
+    <p>Get exclusive updates on new models, events, and early-access offers delivered straight to your inbox.</p>
+    <form class="newsletter-form" id="newsletterForm">
+      <input type="email" id="nlEmail" placeholder="Enter your email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="brand">
+      <div class="logo">VOLT<span>.</span></div>
+      <p>Premium electric vehicles engineered for the future. Zero compromises. Zero emissions.</p>
+    </div>
+    <div>
+      <h4>Models</h4>
+      <ul>
+        <li><a href="#">VOLT APEX</a></li>
+        <li><a href="#">VOLT STORM</a></li>
+        <li><a href="#">VOLT HALO</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Investors</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Service</a></li>
+        <li><a href="#">Charging</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul style="font-size:.85rem;color:var(--white-dim)">
+        <li><a href="mailto:VoltZetro@gmail.com">VoltZetro@gmail.com</a></li>
+        <li>+93 483 238 003</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 VOLT Motors. All rights reserved.</span>
+    <div class="socials">
+      <a href="#" class="s-fb" aria-label="Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="#" class="s-x" aria-label="X">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16zM4 20l6.768 -6.768M17.232 4.768l-3.696 3.696"/></svg>
+      </a>
+      <a href="#" class="s-yt" aria-label="YouTube">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="#" class="s-ig" aria-label="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── VIDEO SECTION ─── -->
+<section class="video-section reveal">
+  <div class="features-header">
+    <div class="section-tag">Watch in Action</div>
+    <h2>Experience VOLT</h2>
+    <p>See what makes every VOLT model extraordinary.</p>
+  </div>
+  <div class="video-grid">
+    <div class="video-card" data-video="APEX video.mp4">
+      <video src="APEX video.mp4" preload="metadata" muted playsinline></video>
+      <button class="play-btn">&#9654;</button>
+      <div class="vid-label">VOLT APEX</div>
+    </div>
+    <div class="video-card" data-video="STORM video.mp4">
+      <video src="STORM video.mp4" preload="metadata" muted playsinline></video>
+      <button class="play-btn">&#9654;</button>
+      <div class="vid-label">VOLT STORM</div>
+    </div>
+    <div class="video-card" data-video="HALO video.mp4">
+      <video src="HALO video.mp4" preload="metadata" muted playsinline></video>
+      <button class="play-btn">&#9654;</button>
+      <div class="vid-label">VOLT HALO</div>
+    </div>
+  </div>
+  <style>
+    .video-card{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;aspect-ratio:16/9;background:var(--black3);border:1px solid rgba(255,255,255,.06);transition:border-color .3s,transform .3s}
+    .video-card:hover{border-color:var(--blue);transform:scale(1.02)}
+    .video-card video{width:100%;height:100%;object-fit:cover;display:block}
+    .video-card .play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;border:2px solid var(--white);background:rgba(0,0,0,.5);color:var(--white);font-size:1.4rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .3s,transform .3s;z-index:2}
+    .video-card:hover .play-btn{background:var(--blue);transform:translate(-50%,-50%) scale(1.1)}
+    .video-card.playing .play-btn{opacity:0;pointer-events:none}
+    .video-card .vid-label{position:absolute;bottom:0;left:0;right:0;padding:1rem;background:linear-gradient(transparent,rgba(0,0,0,.8));color:var(--white);font-family:var(--font-display);font-size:.9rem;letter-spacing:2px;z-index:2}
+  </style>
+  <script>
+  document.querySelectorAll('.video-card').forEach(card => {
+    const video = card.querySelector('video');
+    const playBtn = card.querySelector('.play-btn');
+    function playVideo() {
+      if (video.paused) {
+        // Pause any other playing videos
+        document.querySelectorAll('.video-card.playing').forEach(c => { if (c !== card) { c.querySelector('video')?.pause(); c.classList.remove('playing'); }});
+        video.play();
+        card.classList.add('playing');
+      } else {
+        video.pause();
+        card.classList.remove('playing');
+      }
+    }
+    playBtn.addEventListener('click', (e) => { e.stopPropagation(); playVideo(); });
+    card.addEventListener('click', playVideo);
+    video.addEventListener('ended', () => card.classList.remove('playing'));
+  });
+  </script>
+</section>
+
+<!-- ─── QUIZ ─── -->
+<section class="quiz-section reveal" id="quiz">
+  <div class="features-header">
+    <div class="section-tag">Find Your Match</div>
+    <h2>Which VOLT Are You?</h2>
+    <p>Answer a few quick questions and we'll recommend your perfect model.</p>
+  </div>
+  <div id="quizContainer">
+    <div class="quiz-step active" data-step="0">
+      <h3>What's your driving style?</h3>
+      <p>Choose the option that best describes you.</p>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-points="apex">Thrilling speed &amp; precision handling</div>
+        <div class="quiz-opt" data-points="storm">Off-road adventure &amp; family trips</div>
+        <div class="quiz-opt" data-points="halo">Luxury cruising &amp; grand touring</div>
+        <div class="quiz-opt" data-points="apex">Cutting-edge technology &amp; innovation</div>
+      </div>
+    </div>
+    <div class="quiz-step" data-step="1">
+      <h3>What matters most to you?</h3>
+      <p>Pick your top priority.</p>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-points="apex">Blazing acceleration &amp; top speed</div>
+        <div class="quiz-opt" data-points="storm">Maximum range &amp; practicality</div>
+        <div class="quiz-opt" data-points="halo">Luxury craftsmanship &amp; design</div>
+        <div class="quiz-opt" data-points="storm">Cargo space &amp; towing capacity</div>
+      </div>
+    </div>
+    <div class="quiz-step" data-step="2">
+      <h3>What's your budget range?</h3>
+      <p>Select your approximate budget.</p>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-points="storm">$70k – $85k</div>
+        <div class="quiz-opt" data-points="apex">$85k – $100k</div>
+        <div class="quiz-opt" data-points="halo">$120k+</div>
+        <div class="quiz-opt" data-points="storm">Best value for money</div>
+      </div>
+    </div>
+    <div class="quiz-nav" id="quizNav">
+      <button class="quiz-prev" id="quizPrev" style="display:none">Previous</button>
+      <button class="quiz-next" id="quizNext">Next</button>
+    </div>
+    <div id="quizResult" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ─── BLOG ─── -->
+<section class="blog-section reveal">
+  <div class="features-header">
+    <div class="section-tag">Latest Stories</div>
+    <h2>VOLT News</h2>
+    <p>Insights, innovation, and updates from VOLT Motors.</p>
+  </div>
+  <div class="blog-grid" id="blogGrid"></div>
+</section>
+
+<!-- ─── LIGHTBOX ─── -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close">&times;</button>
+  <img id="lightboxImg" src="" alt="Enlarged view">
+</div>
+
+<!-- ─── COMPARISON OVERLAY ─── -->
+<div class="comparison-overlay" id="comparisonOverlay">
+  <div class="comparison-table">
+    <button class="modal-close" id="comparisonClose">&times;</button>
+    <h3>Model Comparison</h3>
+    <table>
+      <thead><tr><th></th><th>VOLT APEX</th><th>VOLT STORM</th><th>VOLT HALO</th></tr></thead>
+      <tbody>
+        <tr><td>Price From</td><td class="highlight">$89,900</td><td class="highlight">$74,500</td><td class="highlight">$129,900</td></tr>
+        <tr><td>0–60 mph</td><td class="highlight">2.4s</td><td>3.1s</td><td class="highlight">2.1s</td></tr>
+        <tr><td>Range</td><td class="highlight">520 mi</td><td>480 mi</td><td>460 mi</td></tr>
+        <tr><td>Peak Power</td><td class="highlight">1,050 hp</td><td>850 hp</td><td class="highlight">1,200 hp</td></tr>
+        <tr><td>Charge 10–80%</td><td class="highlight">12 min</td><td>14 min</td><td>12 min</td></tr>
+        <tr><td>Top Speed</td><td>200 mph</td><td>155 mph</td><td class="highlight">220 mph</td></tr>
+        <tr><td>Seating</td><td>5</td><td class="highlight">7</td><td>4</td></tr>
+        <tr><td>Cargo</td><td>18 ft&sup3;</td><td class="highlight">45 ft&sup3;</td><td>12 ft&sup3;</td></tr>
+        <tr><td>Drivetrain</td><td>AWD</td><td>AWD</td><td>AWD</td></tr>
+        <tr><td>Warranty</td><td>10 yr / 150k mi</td><td>10 yr / 150k mi</td><td>10 yr / 150k mi</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ─── CHAT WIDGET ─── -->
+<div class="chat-widget">
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">
+      <strong>VOLT Assistant</strong>
+      <button id="chatClose">&times;</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="chat-msg bot">Hi! I'm the VOLT assistant. Ask me about models, pricing, range, or anything else!</div>
+    </div>
+    <div class="chat-input-wrap">
+      <input type="text" id="chatInput" placeholder="Type a message..." autocomplete="off">
+      <button id="chatSend">Send</button>
+    </div>
+  </div>
+  <div class="msg-icon" id="chatToggle">
+    <div class="bubble">
+      <div class="msg-lines">
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── HELPERS ───────────────────────────────────
+const API = location.port === '3000' ? '' : 'http://localhost:3000';
+
+async function apiPost(path, data) {
+  const res = await fetch(API + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  return res.json();
+}
+
+function showToast(msg, isError) {
+  const t = document.getElementById('configToast');
+  if (!t) return;
+  t.textContent = msg;
+  t.className = 'config-toast' + (isError ? ' error' : '');
+  requestAnimationFrame(() => t.classList.add('show'));
+  clearTimeout(t._hide);
+  t._hide = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ─── PARALLAX ──────────────────────────────────
+const heroBg = document.getElementById('heroBg');
+const navbar = document.getElementById('navbar');
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  if (heroBg) heroBg.style.transform = `translateY(${scrolled * .35}px)`;
+  navbar?.classList.toggle('scrolled', scrolled > 80);
+});
+
+navToggle?.addEventListener('click', () => {
+  navToggle.classList.toggle('open');
+  navLinks?.classList.toggle('open');
+});
+navLinks?.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navToggle?.classList.remove('open');
+    navLinks?.classList.remove('open');
+  });
+});
+
+// ─── SCROLL LOCK ────────────────────────────────
+document.querySelectorAll('.modal-overlay, .auth-modal, .comparison-overlay, .lightbox, .trade-modal, .finance-modal').forEach(el => {
+  if (!el) return;
+  const obs = new MutationObserver(() => {
+    const anyOpen = document.querySelector('.modal-overlay.open, .auth-modal.open, .comparison-overlay.open, .lightbox.open, .trade-modal.open, .finance-modal.open');
+    document.body.classList.toggle('modal-open', !!anyOpen);
+  });
+  obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+});
+
+// ─── COUNTER ────────────────────────────────────
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const raw = el.getAttribute('data-count');
+      if (!raw) return;
+      const target = parseInt(raw.replace(/,/g,''));
+      const suffix = el.textContent.replace(/[\d,]/g,'');
+      const duration = 2000;
+      const start = performance.now();
+      const step = (now) => {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target).toLocaleString() + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: .5 });
+document.querySelectorAll('.sus-num[data-count]').forEach(el => counterObserver.observe(el));
+
+// ─── FAQ ────────────────────────────────────────
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!open) item.classList.add('open');
+  });
+});
+
+// ─── REVEALS ────────────────────────────────────
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+// ─── CONFIGURATOR ───────────────────────────────
+const configImg = document.getElementById('configImg');
+const configBadgeModel = document.getElementById('configBadgeModel');
+const configBadgeColor = document.getElementById('configBadgeColor');
+const colorSwatches = document.getElementById('colorSwatches');
+
+// All colors available for every model
+const ALL_COLORS = [
+  { key: 'black', name: 'Obsidian Black' },
+  { key: 'blue',  name: 'Electric Blue' },
+  { key: 'green', name: 'Forest Green' },
+  { key: 'red',   name: 'Crimson Red' },
+  { key: 'silver',name: 'Silver Mist' },
+  { key: 'white', name: 'Pearl White' },
+];
+
+// Specific image files per model+color; falls back to model base image
+const COLOR_FILES = {
+  'VOLT APEX': { blue:'APEX blue.jpg', green:'APEX green.jpg', red:'APEX red.jpg', silver:'APEX silver.jpg', white:'APEX white.jpg' },
+  'VOLT STORM': { black:'STORM black.jpg', blue:'STORM blue.jpg', green:'STORM green.jpg', silver:'STORM silver.jpg', white:'STORM white.jpg' },
+  'VOLT HALO': { black:'HALO black.jpg', green:'HALO green.jpg', silver:'HALO silver.jpg', white:'HALO white.jpg' },
+};
+
+const MODEL_BASE = {
+  'VOLT APEX': 'VOLT APEX.png',
+  'VOLT STORM': 'STORM black.jpg',
+  'VOLT HALO': 'HALO black.jpg',
+};
+
+function getColorFile(model, key) {
+  const files = COLOR_FILES[model];
+  return files?.[key] || MODEL_BASE[model] || 'VOLT APEX.png';
+}
+
+function renderColorSwatches(modelKey) {
+  const base = MODEL_BASE[modelKey] || 'VOLT APEX.png';
+  colorSwatches.innerHTML = ALL_COLORS.map((c, i) => {
+    const imgFile = getColorFile(modelKey, c.key);
+    return `<div class="color-swatch${i === 0 ? ' active' : ''}" data-key="${c.key}" data-name="${c.name}" data-img="${imgFile}">
+      <img src="${imgFile}" alt="${c.name}" loading="lazy">
+      <span class="swatch-label">${c.name}</span>
+    </div>`;
+  }).join('');
+  colorSwatches.querySelectorAll('.color-swatch').forEach(sw => {
+    sw.addEventListener('click', () => {
+      colorSwatches.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      configImg.src = sw.dataset.img;
+      configBadgeColor.textContent = sw.dataset.name;
+    });
+  });
+  const firstFile = getColorFile(modelKey, ALL_COLORS[0].key);
+  configImg.src = firstFile;
+  configBadgeColor.textContent = ALL_COLORS[0].name;
+}
+
+// Model selection
+document.querySelectorAll('.model-opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    document.querySelectorAll('.model-opt').forEach(o => o.classList.remove('active'));
+    opt.classList.add('active');
+    configBadgeModel.textContent = opt.dataset.model;
+    renderColorSwatches(opt.dataset.model);
+  });
+});
+
+// Init with default model
+renderColorSwatches('VOLT APEX');
+
+// Save configuration
+document.getElementById('configSaveBtn')?.addEventListener('click', async () => {
+  const model = document.querySelector('.model-opt.active')?.dataset.model || 'VOLT APEX';
+  const swatch = document.querySelector('.color-swatch.active');
+  const color = swatch?.dataset.key || 'blue';
+  const colorName = swatch?.dataset.name || 'Electric Blue';
+  const trim = document.getElementById('configTrim')?.value || 'Standard';
+  const interior = document.getElementById('configInterior')?.value || 'Obsidian Black';
+  const name = document.getElementById('configName')?.value || '';
+  const email = document.getElementById('configEmail')?.value || '';
+
+  try {
+    const res = await apiPost('/api/configure', { model, color, colorName, trim, interior, name, email });
+    showToast(res.message || 'Configuration saved!');
+  } catch {
+    showToast('Server offline. Start the backend with: npm start', true);
+  }
+});
+
+// Configure buttons in fleet cards — scroll to configurator & pre-fill model
+document.querySelectorAll('.fleet-card .btn-sm.primary').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const card = btn.closest('.fleet-card');
+    const modelName = card?.querySelector('h3')?.textContent || '';
+    document.querySelector('.configurator')?.scrollIntoView({ behavior: 'smooth' });
+    // Select matching model in configurator
+    document.querySelectorAll('.model-opt').forEach(opt => {
+      if (opt.dataset.model === modelName) {
+        opt.click();
+      }
+    });
+  });
+});
+
+// Compare buttons in fleet cards
+document.querySelectorAll('.fleet-card .btn-sm.compare').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('comparisonOverlay')?.classList.add('open');
+  });
+});
+
+// Reset configurator
+document.getElementById('configResetBtn')?.addEventListener('click', () => {
+  document.querySelectorAll('.model-opt').forEach(o => o.classList.remove('active'));
+  document.querySelector('.model-opt[data-model="VOLT APEX"]')?.classList.add('active');
+  configBadgeModel.textContent = 'VOLT APEX';
+  renderColorSwatches('VOLT APEX');
+  document.getElementById('configTrim').value = 'Standard';
+  document.getElementById('configInterior').value = 'Obsidian Black';
+  document.getElementById('configName').value = '';
+  document.getElementById('configEmail').value = '';
+});
+
+// ─── BOOKING MODAL ──────────────────────────────
+const modal = document.getElementById('bookingModal');
+const modalClose = document.getElementById('modalClose');
+
+// Open modal from any "Book a Test Drive" or "Test Drive" button
+document.querySelectorAll('a[href="#cta"], .btn-sm.outline, .btn-primary').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    if (btn.classList.contains('btn-primary') && btn.closest('.cta-content')) {
+      // only intercept if not inside CTA section (which is already linked)
+      e.preventDefault();
+      modal?.classList.add('open');
+    }
+  });
+});
+// Also intercept the CTA button specifically
+document.querySelector('.cta-content .btn-primary')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  modal?.classList.add('open');
+});
+// Fleet card test drive buttons
+document.querySelectorAll('.btn-sm.outline')?.forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const card = btn.closest('.fleet-card');
+    const model = card?.querySelector('h3')?.textContent || '';
+    const select = document.getElementById('bkModel');
+    if (select && model) {
+      for (const opt of select.options) {
+        if (opt.value === model) { opt.selected = true; break; }
+      }
+    }
+    modal?.classList.add('open');
+  });
+});
+
+modalClose?.addEventListener('click', () => modal?.classList.remove('open'));
+modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+// Booking form submission
+document.getElementById('bookingForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('bkSubmit');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  try {
+    const res = await apiPost('/api/book-test-drive', {
+      name: document.getElementById('bkName').value,
+      email: document.getElementById('bkEmail').value,
+      phone: document.getElementById('bkPhone').value,
+      model: document.getElementById('bkModel').value,
+      preferredDate: document.getElementById('bkDate').value,
+      message: document.getElementById('bkMessage').value,
+    });
+    showToast(res.message || 'Test drive booked! We\'ll be in touch.');
+    modal?.classList.remove('open');
+    e.target.reset();
+  } catch {
+    showToast('Server offline. Start the backend with: npm start', true);
+  }
+  btn.disabled = false;
+  btn.textContent = 'Book Now';
+});
+
+// ─── NEWSLETTER ─────────────────────────────────
+document.getElementById('newsletterForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('nlEmail').value;
+  const btn = e.target.querySelector('button');
+  btn.disabled = true;
+  btn.textContent = 'Subscribing...';
+  try {
+    const res = await apiPost('/api/subscribe', { email });
+    showToast(res.message || 'Subscribed!');
+    e.target.reset();
+  } catch { showToast('Server offline. Start the backend with: npm start', true); }
+  btn.disabled = false;
+  btn.textContent = 'Subscribe';
+});
+
+// ─── BACK TO TOP ────────────────────────────────
+const howItWorks = document.querySelector('.how-it-works');
+function updateToolVisibility() {
+  const show = howItWorks ? window.scrollY > howItWorks.offsetTop + howItWorks.offsetHeight : window.scrollY > 500;
+  const btt = document.getElementById('backToTop');
+  if (btt) btt.classList.toggle('show', show);
+  const tw = document.querySelector('.side-toolbar');
+  if (tw) tw.classList.toggle('show', show);
+  const cw = document.querySelector('.chat-widget');
+  if (cw) cw.classList.toggle('show', show);
+}
+window.addEventListener('scroll', updateToolVisibility);
+updateToolVisibility(); // initial check
+document.getElementById('backToTop')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ─── AUTH ────────────────────────────────────────
+let currentUser = null;
+const authModal = document.getElementById('authModal');
+const authModalClose = document.getElementById('authModalClose');
+const userDropdown = document.getElementById('userDropdown');
+const userName = document.getElementById('userName');
+const userAvatar = document.getElementById('userAvatar');
+const userMenu = document.getElementById('userMenu');
+const menuLogin = document.getElementById('menuLogin');
+const menuLogout = document.getElementById('menuLogout');
+const menuDashboard = document.getElementById('menuDashboard');
+const menuBookings = document.getElementById('menuBookings');
+const menuWishlist = document.getElementById('menuWishlist');
+
+document.querySelectorAll('.auth-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab + 'Form')?.classList.add('active');
+  });
+});
+
+document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value;
+  const password = document.getElementById('loginPassword').value;
+  const errEl = document.getElementById('loginError');
+  try {
+    const res = await apiPost('/api/auth/login', { email, password });
+    if (res.success) { setUser(res.user, res.token); authModal?.classList.remove('open'); showToast('Welcome back!'); }
+    else { errEl.textContent = res.error || 'Login failed'; errEl.style.display = 'block'; }
+  } catch { errEl.textContent = 'Server offline'; errEl.style.display = 'block'; }
+});
+
+document.getElementById('registerForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('regName').value;
+  const email = document.getElementById('regEmail').value;
+  const password = document.getElementById('regPassword').value;
+  const errEl = document.getElementById('regError');
+  try {
+    const res = await apiPost('/api/auth/register', { name, email, password });
+    if (res.success) { setUser(res.user, res.token); authModal?.classList.remove('open'); showToast('Welcome to VOLT!'); }
+    else { errEl.textContent = res.error || 'Registration failed'; errEl.style.display = 'block'; }
+  } catch { errEl.textContent = 'Server offline'; errEl.style.display = 'block'; }
+});
+
+document.getElementById('forgotLink')?.addEventListener('click', async () => {
+  const email = prompt('Enter your email for a password reset link:');
+  if (email) { await apiPost('/api/auth/forgot-password', { email }); showToast('Reset link sent if email exists.'); }
+});
+
+function setUser(user, token) {
+  currentUser = user;
+  localStorage.setItem('volt_token', token);
+  localStorage.setItem('volt_user', JSON.stringify(user));
+  userName.textContent = user.name;
+  userAvatar.textContent = user.name.charAt(0).toUpperCase();
+  menuLogin.style.display = 'none';
+  menuLogout.style.display = 'block';
+  menuDashboard.style.display = 'block';
+  menuBookings.style.display = 'block';
+  menuWishlist.style.display = 'block';
+  userDropdown.style.display = 'block';
+}
+
+function clearUser() {
+  currentUser = null;
+  localStorage.removeItem('volt_token');
+  localStorage.removeItem('volt_user');
+  userName.textContent = 'Guest';
+  userAvatar.textContent = 'G';
+  menuLogin.style.display = 'block';
+  menuLogout.style.display = 'none';
+  menuDashboard.style.display = 'none';
+  menuBookings.style.display = 'none';
+  menuWishlist.style.display = 'none';
+}
+
+// Restore session
+const savedUser = localStorage.getItem('volt_user');
+const savedToken = localStorage.getItem('volt_token');
+if (savedUser && savedToken) {
+  try { setUser(JSON.parse(savedUser), savedToken); } catch { clearUser(); }
+}
+
+document.getElementById('userBtn')?.addEventListener('click', (e) => { e.stopPropagation(); userMenu?.classList.toggle('open'); });
+document.addEventListener('click', () => userMenu?.classList.remove('open'));
+menuLogin?.addEventListener('click', () => { userMenu?.classList.remove('open'); authModal?.classList.add('open'); });
+menuLogout?.addEventListener('click', () => { clearUser(); userMenu?.classList.remove('open'); showToast('Signed out'); });
+authModalClose?.addEventListener('click', () => authModal?.classList.remove('open'));
+authModal?.addEventListener('click', (e) => { if (e.target === authModal) authModal.classList.remove('open'); });
+
+// Dashboard modals (placeholder)
+menuDashboard?.addEventListener('click', (e) => { e.preventDefault(); showToast('Your saved configurations will appear here.'); });
+menuBookings?.addEventListener('click', (e) => { e.preventDefault(); showToast('Your booking history will appear here.'); });
+menuWishlist?.addEventListener('click', (e) => { e.preventDefault(); showToast('Your wishlist will appear here.'); });
+
+// ─── QUIZ ────────────────────────────────────────
+let quizStep = 0;
+const quizSteps = document.querySelectorAll('.quiz-step');
+const quizResult = document.getElementById('quizResult');
+let quizPoints = { apex: 0, storm: 0, halo: 0 };
+
+document.querySelectorAll('.quiz-opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    opt.closest('.quiz-options')?.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('selected'));
+    opt.classList.add('selected');
+  });
+});
+
+document.getElementById('quizNext')?.addEventListener('click', () => {
+  const current = document.querySelector(`.quiz-step[data-step="${quizStep}"]`);
+  const selected = current?.querySelector('.quiz-opt.selected');
+  if (!selected) { showToast('Please select an option', true); return; }
+  const points = selected.dataset.points;
+  if (points) quizPoints[points] = (quizPoints[points] || 0) + 1;
+
+  if (quizStep < 2) {
+    quizStep++;
+    quizSteps.forEach(s => s.classList.remove('active'));
+    document.querySelector(`.quiz-step[data-step="${quizStep}"]`)?.classList.add('active');
+    document.getElementById('quizPrev').style.display = 'block';
+    if (quizStep === 2) document.getElementById('quizNext').textContent = 'See Result';
+  } else {
+    const winner = Object.entries(quizPoints).sort((a, b) => b[1] - a[1])[0][0];
+    const names = { apex: 'VOLT APEX', storm: 'VOLT STORM', halo: 'VOLT HALO' };
+    const descs = { apex: 'You crave performance and cutting-edge technology. The VOLT APEX is your perfect match.', storm: 'You value adventure and versatility. The VOLT STORM is built for you.', halo: 'You appreciate luxury and grand touring. The VOLT HALO awaits.' };
+    document.getElementById('quizContainer').querySelector('.quiz-step')?.classList.remove('active');
+    document.getElementById('quizNav').style.display = 'none';
+    quizResult.style.display = 'block';
+    quizResult.innerHTML = `<div class="quiz-result"><h4>${names[winner]}</h4><p>${descs[winner]}</p><div style="margin-top:1.5rem"><a href="#models" class="btn-primary">Explore ${names[winner]}</a></div></div>`;
+    showToast(`You matched with the ${names[winner]}!`);
+    // Track quiz completion
+    apiPost('/api/analytics/event', { eventType: 'quiz_complete', data: { result: winner } });
+  }
+});
+
+document.getElementById('quizPrev')?.addEventListener('click', () => {
+  if (quizStep > 0) {
+    quizStep--;
+    quizSteps.forEach(s => s.classList.remove('active'));
+    document.querySelector(`.quiz-step[data-step="${quizStep}"]`)?.classList.add('active');
+    document.getElementById('quizPrev').style.display = quizStep === 0 ? 'none' : 'block';
+    document.getElementById('quizNext').textContent = 'Next';
+  }
+});
+
+// ─── BLOG ────────────────────────────────────────
+async function loadBlog() {
+  try {
+    const res = await (await fetch(API + '/api/blog')).json();
+    const grid = document.getElementById('blogGrid');
+    if (!grid) return;
+    if (res.posts && res.posts.length) {
+      grid.innerHTML = res.posts.map(p => `
+        <div class="blog-card">
+          <div class="blog-img" style="background:var(--black3);background-image:url('${p.image_url || ''}');background-size:cover;background-position:center;color:transparent">${p.tags?.split(',')[0]?.toUpperCase() || 'VOLT'}</div>
+          <div class="blog-body">
+            <div class="blog-tag">${p.tags?.split(',')[0] || 'News'}</div>
+            <h4>${p.title}</h4>
+            <p>${p.excerpt || ''}</p>
+            <div class="blog-author">${p.author || 'VOLT Team'} &middot; ${new Date(p.created_at).toLocaleDateString()}</div>
+          </div>
+        </div>
+      `).join('');
+    } else {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--white-dim);padding:3rem"><p>Blog posts coming soon.</p></div>`;
+    }
+  } catch (e) {
+    console.error('Blog load failed:', e);
+    const grid = document.getElementById('blogGrid');
+    if (grid) grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--white-dim);padding:3rem"><p>Start the server (<code>npm start</code>) to load blog posts.</p></div>`;
+  }
+}
+loadBlog();
+
+// ─── CHAT ────────────────────────────────────────
+const chatToggle = document.getElementById('chatToggle');
+const chatBox = document.getElementById('chatBox');
+const chatClose = document.getElementById('chatClose');
+const chatMsgs = document.getElementById('chatMsgs');
+const chatInput = document.getElementById('chatInput');
+const chatSend = document.getElementById('chatSend');
+let chatSession = localStorage.getItem('chat_session') || '';
+
+chatToggle?.addEventListener('click', () => chatBox?.classList.toggle('open'));
+chatClose?.addEventListener('click', () => chatBox?.classList.remove('open'));
+
+async function sendChat() {
+  const msg = chatInput.value.trim();
+  if (!msg) return;
+  chatMsgs.innerHTML += `<div class="chat-msg user">${msg}</div>`;
+  chatInput.value = '';
+  chatMsgs.scrollTop = chatMsgs.scrollHeight;
+  try {
+    const res = await apiPost('/api/chat/message', { message: msg, sessionId: chatSession });
+    if (res.sessionId) { chatSession = res.sessionId; localStorage.setItem('chat_session', chatSession); }
+    setTimeout(() => {
+      chatMsgs.innerHTML += `<div class="chat-msg bot">${res.reply || 'Thanks for your message!'}</div>`;
+      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+    }, 500);
+  } catch { /* silent */ }
+}
+chatSend?.addEventListener('click', sendChat);
+chatInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChat(); });
+
+// ─── LIGHTBOX ────────────────────────────────────
+document.querySelectorAll('.photo-panel img').forEach(img => {
+  img.style.cursor = 'zoom-in';
+  img.addEventListener('click', () => {
+    document.getElementById('lightboxImg').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+  });
+});
+document.querySelector('#lightbox .lightbox-close')?.addEventListener('click', () => document.getElementById('lightbox').classList.remove('open'));
+document.getElementById('lightbox')?.addEventListener('click', (e) => { if (e.target === e.currentTarget) e.target.classList.remove('open'); });
+
+// ─── COMPARISON ─────────────────────────────────
+document.querySelectorAll('.compare-btn, [data-action="compare"]').forEach(btn => {
+  btn.addEventListener('click', () => document.getElementById('comparisonOverlay')?.classList.add('open'));
+});
+document.getElementById('comparisonClose')?.addEventListener('click', () => document.getElementById('comparisonOverlay')?.classList.remove('open'));
+document.getElementById('comparisonOverlay')?.addEventListener('click', (e) => { if (e.target === e.currentTarget) e.target.classList.remove('open'); });
+
+
+// ─── TRADE-IN ────────────────────────────────────
+const tradeModal = document.getElementById('tradeModal');
+document.getElementById('tradeModalClose')?.addEventListener('click', () => tradeModal?.classList.remove('open'));
+tradeModal?.addEventListener('click', (e) => { if (e.target === tradeModal) tradeModal.classList.remove('open'); });
+
+document.getElementById('tradeForm')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const year = parseInt(document.getElementById('tradeYear').value);
+  const mileage = parseInt(document.getElementById('tradeMileage').value);
+  const condition = document.getElementById('tradeCondition').value;
+  const baseValue = 30000 - (2025 - year) * 2000 - Math.floor(mileage / 10000) * 2000;
+  const condMult = { excellent: 1.0, good: 0.85, fair: 0.7 };
+  const estimate = Math.max(5000, Math.round(baseValue * (condMult[condition] || 0.85)));
+  document.getElementById('tradeEstimate').textContent = '$' + estimate.toLocaleString();
+  document.getElementById('tradeResult').style.display = 'block';
+});
+
+// ─── FINANCE ─────────────────────────────────────
+const financeModal = document.getElementById('financeModal');
+document.getElementById('financeModalClose')?.addEventListener('click', () => financeModal?.classList.remove('open'));
+financeModal?.addEventListener('click', (e) => { if (e.target === financeModal) financeModal.classList.remove('open'); });
+
+document.getElementById('financeForm')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const price = parseFloat(document.getElementById('finPrice').value);
+  const down = parseFloat(document.getElementById('finDown').value) || 0;
+  const rate = parseFloat(document.getElementById('finRate').value) / 100 / 12;
+  const term = parseInt(document.getElementById('finTerm').value);
+  const principal = price - down;
+  const payment = principal * rate * Math.pow(1 + rate, term) / (Math.pow(1 + rate, term) - 1);
+  document.getElementById('finPayment').textContent = '$' + (isNaN(payment) ? 0 : Math.round(payment)).toLocaleString();
+  document.getElementById('finResult').style.display = 'block';
+});
+
+// ─── TOOLBAR BUTTONS ─────────────────────────────
+// Add floating side toolbar (left, slide-out)
+const toolbar = document.createElement('div');
+toolbar.className = 'side-toolbar';
+toolbar.innerHTML = `
+  <div class="side-toolbar-handle">Tools</div>
+  <div class="side-toolbar-buttons">
+    <button class="side-toolbar-btn" data-modal="comparisonOverlay">Compare</button>
+    <button class="side-toolbar-btn" data-modal="tradeModal">Trade-In</button>
+    <button class="side-toolbar-btn" data-modal="financeModal">Finance</button>
+    <button class="side-toolbar-btn" data-share>Share</button>
+    <button class="side-toolbar-btn" data-modal="lightbox">360&deg;</button>
+    <button class="side-toolbar-btn" data-brochure>Brochure</button>
+  </div>
+`;
+document.body.appendChild(toolbar);
+// Toggle open on click
+toolbar.addEventListener('click', (e) => {
+  if (e.target.closest('.side-toolbar-btn')) return;
+  toolbar.classList.toggle('open');
+});
+// Close when clicking a button
+toolbar.querySelectorAll('.side-toolbar-btn').forEach(btn => {
+  btn.addEventListener('click', () => toolbar.classList.remove('open'));
+});
+// Button actions
+toolbar.querySelector('[data-modal="comparisonOverlay"]')?.addEventListener('click', () => document.getElementById('comparisonOverlay')?.classList.add('open'));
+toolbar.querySelector('[data-modal="tradeModal"]')?.addEventListener('click', () => document.getElementById('tradeModal')?.classList.add('open'));
+toolbar.querySelector('[data-modal="financeModal"]')?.addEventListener('click', () => document.getElementById('financeModal')?.classList.add('open'));
+toolbar.querySelector('[data-share]')?.addEventListener('click', () => navigator.share ? navigator.share({title:'VOLT Motors',url:location.href}) : navigator.clipboard.writeText(location.href).then(() => showToast('Link copied!')));
+toolbar.querySelector('[data-modal="lightbox"]')?.addEventListener('click', () => showToast('360° view coming soon!'));
+toolbar.querySelector('[data-brochure]')?.addEventListener('click', () => window.open('Brochure.pdf', '_blank'));
+
+// Close when clicking outside
+document.addEventListener('click', (e) => {
+  if (toolbar.classList.contains('open') && !toolbar.contains(e.target)) {
+    toolbar.classList.remove('open');
+  }
+});
+// ─── ANALYTICS ──────────────────────────────────
+apiPost('/api/analytics/event', {
+  eventType: 'pageview',
+  data: { url: location.href, referrer: document.referrer },
+  sessionId: localStorage.getItem('analytics_session') || (() => { const s = Math.random().toString(36).slice(2); localStorage.setItem('analytics_session', s); return s; })(),
+  page: location.pathname
+});
+
+// ─── KEYBOARD NAV ───────────────────────────────
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open, .comparison-overlay.open, .lightbox.open, .chat-box.open, .side-toolbar.open').forEach(el => el.classList.remove('open'));
+  }
+});
+
+// ─── LOADING SKELETON ───────────────────────────
+// Applied to blog while loading (already handled)
+// Allow photos to show loading effect
+document.querySelectorAll('.photo-panel img').forEach(img => {
+  if (!img.complete) img.style.opacity = '0';
+  img.addEventListener('load', () => img.style.opacity = '1');
+  img.addEventListener('error', () => img.style.opacity = '1');
+});
+</script>
+</body>
+</html>
